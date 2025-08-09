@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pl">
+<head>
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" href="favicon.ico">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator kosztow – Plan A / Plan B</title>
+<style>
+  :root{--bg:#0b1220;--card:#0f172a;--ink:#e5e7eb;--muted:#9ca3af;--acc:#22d3ee;--good:#10b981;--bad:#ef4444}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+  .wrap{max-width:980px;margin:0 auto;padding:16px}
+  h1{margin:.4rem 0 1rem}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:linear-gradient(180deg,#0d162a,#0b1220 45%);border:1px solid #1f2937;border-radius:14px;padding:14px}
+  .row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin:6px 0}
+  .row label{color:var(--muted);font-size:14px}
+  .row input{width:100%;padding:8px;border-radius:8px;border:1px solid #1f2937;background:#0f1a2f;color:var(--ink)}
+  .total{font-size:20px;font-weight:700;margin-top:12px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #234;color:#d1fae5;background:rgba(16,185,129,.12)}
+  .pill.bad{color:#fee2e2;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kalkulator kosztow – Plan A (dobra) i Plan B (zla)</h1>
+  <div class="grid">
+    <section class="card" id="planA">
+      <h3>Plan A <span class="pill">dobra pogoda</span></h3>
+      <div class="row"><label>Nocleg: Apartament Torun (2 noce, zl/noc)</label><input type="number" id="a_apt" value="350"></div>
+      <div class="row"><label>Campingi (8 nocy, zl/noc)</label><input type="number" id="a_camp" value="140"></div>
+      <div class="row"><label>Rejs Wisla (zl/os, 4 os.)</label><input type="number" id="a_wisla" value="40"></div>
+      <div class="row"><label>Splyw Brda (zl/os, 4 os.)</label><input type="number" id="a_brda" value="50"></div>
+      <div class="row"><label>Rejs Westerplatte (zl/os, 4 os.)</label><input type="number" id="a_wester" value="40"></div>
+      <div class="row"><label>Wydmy SPN (zl/os, 4 os.)</label><input type="number" id="a_wydmy" value="10"></div>
+      <div class="row"><label>Latarnia Kolobrzeg (zl/os, 4 os.)</label><input type="number" id="a_latarnia" value="12"></div>
+      <div class="row"><label>Paliwo (zl calosc)</label><input type="number" id="a_paliwo" value="676"></div>
+      <div class="row"><label>Wyzywienie (zl/dzien, 10 dni)</label><input type="number" id="a_food" value="220"></div>
+      <div class="row"><label>Parkingi (zl/dzien, 6 dni)</label><input type="number" id="a_parking" value="25"></div>
+      <div class="total">Suma Plan A: <span id="sumA">0</span> zl</div>
+      <div class="hint">Wszystkie pola sa edytowalne; zmiany przeliczaja sie natychmiast.</div>
+    </section>
+    <section class="card" id="planB">
+      <h3>Plan B <span class="pill bad">zla pogoda</span></h3>
+      <div class="row"><label>Nocleg: Apartament Torun (2 noce, zl/noc)</label><input type="number" id="b_apt" value="350"></div>
+      <div class="row"><label>Campingi (8 nocy, zl/noc)</label><input type="number" id="b_camp" value="140"></div>
+      <div class="row"><label>Muzeum Piernika (zl/os, 4 os.)</label><input type="number" id="b_piernik" value="25"></div>
+      <div class="row"><label>Planetarium Torun (zl/os, 4 os.)</label><input type="number" id="b_planet" value="25"></div>
+      <div class="row"><label>Mlyn Wiedzy (zl/os, 4 os.)</label><input type="number" id="b_mlyn" value="20"></div>
+      <div class="row"><label>Centrum Przyrodnicze (zl/os, 4 os.)</label><input type="number" id="b_przyroda" value="15"></div>
+      <div class="row"><label>Basen Chojnice (zl/os, 4 os.)</label><input type="number" id="b_basen" value="20"></div>
+      <div class="row"><label>ECS (zl/os, 4 os.)</label><input type="number" id="b_ecs" value="30"></div>
+      <div class="row"><label>MIIWS (zl/os, 4 os.)</label><input type="number" id="b_miiws" value="25"></div>
+      <div class="row"><label>Aquapark Sopot (zl/os, 4 os.)</label><input type="number" id="b_aqua" value="70"></div>
+      <div class="row"><label>Sea Park Sarbsk (zl/os, 4 os.)</label><input type="number" id="b_sea" value="49"></div>
+      <div class="row"><label>Muzeum Motyli (zl/os, 4 os.)</label><input type="number" id="b_motyli" value="12"></div>
+      <div class="row"><label>Oceanarium Kolobrzeg (zl/os, 4 os.)</label><input type="number" id="b_ocean" value="25"></div>
+      <div class="row"><label>Hossoland (suma dla rodziny)</label><input type="number" id="b_hosso" value="636"></div>
+      <div class="row"><label>Paliwo (zl calosc)</label><input type="number" id="b_paliwo" value="676"></div>
+      <div class="row"><label>Wyzywienie (zl/dzien, 10 dni)</label><input type="number" id="b_food" value="220"></div>
+      <div class="row"><label>Parkingi (zl/dzien, 6 dni)</label><input type="number" id="b_parking" value="25"></div>
+      <div class="total">Suma Plan B: <span id="sumB">0</span> zl</div>
+    </section>
+  </div>
+  <section class="card">
+    <h3>Porownanie</h3>
+    <div class="row"><label>Różnica (B - A)</label><div id="diff" style="text-align:right;font-weight:700">0 zl</div></div>
+  </section>
+</div>
+<script>
+function val(id){{ return parseFloat(document.getElementById(id).value||0); }}
+function sumA(){{
+  const s = 2*val('a_apt') + 8*val('a_camp') + 4*val('a_wisla') + 4*val('a_brda') + 4*val('a_wester') + 4*val('a_wydmy') + 4*val('a_latarnia') + val('a_paliwo') + 10*val('a_food') + 6*val('a_parking');
+  document.getElementById('sumA').textContent = s.toFixed(0);
+  return s;
+}}
+function sumB(){{
+  const s = 2*val('b_apt') + 8*val('b_camp') + 4*val('b_piernik') + 4*val('b_planet') + 4*val('b_mlyn') + 4*val('b_przyroda') + 4*val('b_basen') + 4*val('b_ecs') + 4*val('b_miiws') + 4*val('b_aqua') + 4*val('b_sea') + 4*val('b_motyli') + 4*val('b_ocean') + val('b_hosso') + val('b_paliwo') + 10*val('b_food') + 6*val('b_parking');
+  document.getElementById('sumB').textContent = s.toFixed(0);
+  return s;
+}}
+function recalc(){{
+  const a = sumA(); const b = sumB();
+  const d = b - a;
+  document.getElementById('diff').textContent = d.toFixed(0) + " zl";
+}}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input', recalc));
+recalc();
+</script>
+
+  <section class="card">
+    <h3>Eksport / zapis</h3>
+    <div class="row"><label>Eksportuj dane do CSV (obie kolumny):</label>
+      <button id="btnCsv" class="pill" style="border:1px solid #1f2937;background:#0f1a2f;color:#e5e7eb;padding:8px 12px;border-radius:8px;">Pobierz CSV</button>
+    </div>
+    <div class="row"><label>Zapisz wartosci w przegladarce (LocalStorage)</label>
+      <button id="btnSave" class="pill" style="border:1px solid #1f2937;background:#0f1a2f;color:#e5e7eb;padding:8px 12px;border-radius:8px;">Zapisz</button>
+    </div>
+    <div class="row"><label>Wczytaj zapisane wartosci</label>
+      <button id="btnLoad" class="pill" style="border:1px solid #1f2937;background:#0f1a2f;color:#e5e7eb;padding:8px 12px;border-radius:8px;">Wczytaj</button>
+    </div>
+    <div class="row"><label>Reset do domyslnych</label>
+      <button id="btnReset" class="pill bad" style="border:1px solid #1f2937;background:#0f1a2f;color:#e5e7eb;padding:8px 12px;border-radius:8px;">Reset</button>
+    </div>
+  </section>
+</div>
+<script>
+// append extra functions after recalc
+function csvExport(){
+  const ids = [
+    // Plan A
+    ['Plan A','Apartament Torun','a_apt',2,'/noc'],
+    ['Plan A','Campingi','a_camp',8,'/noc'],
+    ['Plan A','Rejs Wisla (os)','a_wisla',4,'os'],
+    ['Plan A','Splyw Brda (os)','a_brda',4,'os'],
+    ['Plan A','Rejs Westerplatte (os)','a_wester',4,'os'],
+    ['Plan A','Wydmy SPN (os)','a_wydmy',4,'os'],
+    ['Plan A','Latarnia Kolobrzeg (os)','a_latarnia',4,'os'],
+    ['Plan A','Paliwo','a_paliwo',1,''],
+    ['Plan A','Wyzywienie (dzien)','a_food',10,'dzien'],
+    ['Plan A','Parkingi (dzien)','a_parking',6,'dzien'],
+    // Plan B
+    ['Plan B','Apartament Torun','b_apt',2,'/noc'],
+    ['Plan B','Campingi','b_camp',8,'/noc'],
+    ['Plan B','Muzeum Piernika (os)','b_piernik',4,'os'],
+    ['Plan B','Planetarium (os)','b_planet',4,'os'],
+    ['Plan B','Mlyn Wiedzy (os)','b_mlyn',4,'os'],
+    ['Plan B','Centrum Przyrodnicze (os)','b_przyroda',4,'os'],
+    ['Plan B','Basen Chojnice (os)','b_basen',4,'os'],
+    ['Plan B','ECS (os)','b_ecs',4,'os'],
+    ['Plan B','MIIWS (os)','b_miiws',4,'os'],
+    ['Plan B','Aquapark Sopot (os)','b_aqua',4,'os'],
+    ['Plan B','Sea Park (os)','b_sea',4,'os'],
+    ['Plan B','Muzeum Motyli (os)','b_motyli',4,'os'],
+    ['Plan B','Oceanarium (os)','b_ocean',4,'os'],
+    ['Plan B','Hossoland (rodzina)','b_hosso',1,''],
+    ['Plan B','Paliwo','b_paliwo',1,''],
+    ['Plan B','Wyzywienie (dzien)','b_food',10,'dzien'],
+    ['Plan B','Parkingi (dzien)','b_parking',6,'dzien'],
+  ];
+  let rows = [['Plan','Pozycja','Jednostka','Liczba jednostek','Cena jednostkowa','Koszt']];
+  ids.forEach(r=>{
+    const [plan, name, id, units, unitLbl] = r;
+    const price = parseFloat(document.getElementById(id).value||0);
+    const cost = (price * units);
+    rows.push([plan, name, unitLbl, units, price.toFixed(2), cost.toFixed(2)]);
+  });
+  const a = sumA(), b = sumB();
+  rows.push(['Plan A','SUMA','','','', a.toFixed(2)]);
+  rows.push(['Plan B','SUMA','','','', b.toFixed(2)]);
+  rows.push(['ROZNICA','B - A','','','', (b-a).toFixed(2)]);
+  const csv = rows.map(r=>r.join(';')).join('\n');
+  const blob = new Blob([csv], {{type:'text/csv;charset=utf-8;'}});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'wycena_planA_planB.csv';
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+}
+function saveVals(){
+  const inputs = Array.from(document.querySelectorAll('input'));
+  const data = {}; inputs.forEach(i=>data[i.id]=i.value);
+  localStorage.setItem('tripCalc', JSON.stringify(data));
+  alert('Zapisano wartosci.');
+}
+function loadVals(){
+  const txt = localStorage.getItem('tripCalc');
+  if(!txt) return alert('Brak zapisanych wartosci.');
+  try {{
+    const data = JSON.parse(txt);
+    Object.keys(data).forEach(k=>{{ const el = document.getElementById(k); if(el) el.value = data[k]; }});
+    recalc();
+  }} catch(e) {{}}
+}
+function resetVals(){{
+  location.reload();
+}}
+document.getElementById('btnCsv').addEventListener('click', csvExport);
+document.getElementById('btnSave').addEventListener('click', saveVals);
+document.getElementById('btnLoad').addEventListener('click', loadVals);
+document.getElementById('btnReset').addEventListener('click', resetVals);
+</script>
+
+</body>
+</html>

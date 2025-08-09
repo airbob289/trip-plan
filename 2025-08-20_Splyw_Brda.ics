@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ChatGPT//TripPlanner//EN
+X-WR-TIMEZONE:Europe/Warsaw
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2025-08-20_Splyw_Brda@chatgpt
+DTSTAMP:20250809T172146Z
+DTSTART;TZID=Europe/Warsaw:20250820T090000
+DTEND;TZID=Europe/Warsaw:20250820T130000
+SUMMARY:Spływ kajakowy Brdą
+LOCATION:Bory Tucholskie – Brda (rodzinny odcinek)
+GEO:53.72;17.63
+DESCRIPTION:Lekki\, rodzinny odcinek. Kamizelki dla dzieci.
+END:VEVENT
+END:VCALENDAR

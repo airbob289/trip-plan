@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harmonogram mobilny – Leba + Kolobrzeg</title>
+<meta name="theme-color" content="#0b1220">
+<style>
+  :root {
+    --bg:#0b1220; --card:#0f172a; --ink:#e5e7eb; --muted:#9ca3af; --acc:#22d3ee; --good:#10b981; --bad:#ef4444;
+  }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  .wrap{max-width:800px;margin:0 auto;padding:16px 16px 96px}
+  header h1{font-size:22px;margin:.2rem 0}
+  .sub{color:var(--muted);font-size:13px}
+  .toggle{display:flex;border:1px solid #1f2937;border-radius:999px;overflow:hidden;margin:12px 0;position:sticky;top:0;background:rgba(15,23,42,.9);backdrop-filter:blur(5px);z-index:10}
+  .toggle button{flex:1;padding:10px 12px;background:none;color:var(--ink);border:0}
+  .toggle button.active.good{background:rgba(16,185,129,.15)}
+  .toggle button.active.bad{background:rgba(239,68,68,.15)}
+  .day{background:linear-gradient(180deg,#0d162a,#0b1220 45%);border:1px solid #1f2937;border-radius:14px;padding:12px;margin:12px 0}
+  .title{font-weight:700;border-left:4px solid var(--acc);padding-left:8px;margin-bottom:6px}
+  .row{display:grid;grid-template-columns:80px 1fr;gap:8px;padding:8px;border-top:1px solid #1f2937}
+  .row:first-of-type{border-top:0}
+  .time{color:var(--muted)}
+  .gmaps{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .btn{display:inline-block;padding:8px 12px;border-radius:10px;border:1px solid #1f2937;background:#0f1a2f;color:var(--ink);text-decoration:none;font-size:14px}
+  .btn:hover{background:#13203a}
+  .fab{position:fixed;right:16px;bottom:16px;display:flex;gap:8px}
+  .fab .btn{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Harmonogram mobilny – Leba + Kolobrzeg</h1>
+  <div class="sub">Plan A: dobra pogoda • Plan B: zla pogoda • Start: Rzezniczaka 19b, Zielona Gora</div>
+  <div class="toggle" role="tablist" aria-label="Wybierz wariant pogody">
+    <button id="btnA" class="active good" aria-selected="true">Plan A</button>
+    <button id="btnB" class="bad" aria-selected="false">Plan B</button>
+  </div>
+</header>
+<main id="days"></main>
+</div>
+
+<div class="fab">
+  <a class="btn" href="plan_leba_kolobrzeg_links_nav.html" target="_blank" rel="noopener">Wersja desktop</a>
+  <a class="btn" href="mapa_trasy_leba_kolobrzeg_v2.png" download>Mapa PNG</a>
+</div>
+
+<script>
+const PLAN = [{"date": "2025-08-17", "title": "Niedziela \u2013 Zielona Gora \u2192 Torun", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=53.01025,18.6041&travelmode=driving", "hossoland": null, "rows": [{"time": "07:30", "a": "Pakowanie auta", "b": "Pakowanie auta"}, {"time": "08:00", "a": "Wyjazd z Zielonej Gory", "b": "Wyjazd z Zielonej Gory"}, {"time": "14:30", "a": "Check-in Torun (Apartamenty Sowa)", "b": "Check-in Torun (Apartamenty Sowa)"}, {"time": "15:30\u201317:30", "a": "Spacer Stare Miasto", "b": "Muzeum Piernika + warsztaty"}, {"time": "18:00\u201319:30", "a": "Rejs po Wisle (zadaszony poklad)", "b": "Mlyn Wiedzy \u2013 interaktywne centrum"}, {"time": "20:00", "a": "Kolacja", "b": "Kolacja"}, {"time": "21:00", "a": "Bulwary nad Wisla", "b": "Spacer z parasolami"}]}, {"date": "2025-08-18", "title": "Poniedzialek \u2013 Torun", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=53.01025,18.6041&travelmode=driving", "hossoland": null, "rows": [{"time": "09:30\u201311:00", "a": "Muzeum Piernika \u2013 warsztaty", "b": "Muzeum Piernika \u2013 warsztaty"}, {"time": "11:15\u201312:30", "a": "Planetarium \u2013 Cudowna Podroz", "b": "Planetarium \u2013 Makrokosmos"}, {"time": "14:00\u201316:00", "a": "Dom Kopernika + spacer", "b": "Dom Legend Torunskich"}, {"time": "19:00", "a": "Kolacja", "b": "Kino (Galeria Copernicus)"}]}, {"date": "2025-08-19", "title": "Wtorek \u2013 Torun \u2192 Bory Tucholskie", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=53.7806,17.4844&travelmode=driving", "hossoland": null, "rows": [{"time": "09:00", "a": "Przejazd do Borow Tucholskich", "b": "Przejazd do Borow Tucholskich"}, {"time": "12:30", "a": "Rozstawienie namiotu (Swornegacie)", "b": "Rozstawienie namiotu (Swornegacie)"}, {"time": "14:00\u201318:00", "a": "SUP + plaza", "b": "Centrum Edukacji Przyrodniczej, Muzeum Przyrodnicze"}, {"time": "19:00", "a": "Ognisko", "b": "Kolacja w karczmie"}]}, {"date": "2025-08-20", "title": "Sroda \u2013 Bory Tucholskie", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=53.7806,17.4844&travelmode=driving", "hossoland": null, "rows": [{"time": "09:00\u201313:00", "a": "Splwy Brda", "b": "Skrocony splyw w plaszczu"}, {"time": "13:30", "a": "Piknik", "b": "Basen Chojnice"}, {"time": "15:00\u201318:00", "a": "Rower / SUP", "b": "Warsztaty rekodziela"}]}, {"date": "2025-08-21", "title": "Czwartek \u2013 Bory \u2192 Gdansk", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=54.369802,18.729779&travelmode=driving", "hossoland": null, "rows": [{"time": "09:00\u201312:00", "a": "Przejazd do Gdanska, check-in Stogi", "b": "Przejazd do Gdanska, check-in Stogi"}, {"time": "13:00\u201317:00", "a": "Plaza + SUP", "b": "ECS + Hewelianum"}, {"time": "17:30\u201320:00", "a": "Stare Miasto", "b": "Stare Miasto (kawiarnie)"}]}, {"date": "2025-08-22", "title": "Piatek \u2013 Gdansk", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=54.369802,18.729779&travelmode=driving", "hossoland": null, "rows": [{"time": "09:00\u201312:00", "a": "Rejs na Westerplatte", "b": "Muzeum II Wojny Swiatowej"}, {"time": "14:30\u201318:00", "a": "Plaza Brzezno + SUP", "b": "Aquapark Sopot"}]}, {"date": "2025-08-23", "title": "Sobota \u2013 Gdansk \u2192 Leba", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=54.7657533,17.5710945&travelmode=driving", "hossoland": null, "rows": [{"time": "09:00\u201310:30", "a": "Przejazd do Leby, check-in Ambre", "b": "Przejazd do Leby, check-in Ambre"}, {"time": "11:00\u201318:00", "a": "Plaza + SUP", "b": "Sea Park Sarbsk, Muzeum Motyli, sala zabaw"}]}, {"date": "2025-08-24", "title": "Niedziela \u2013 Leba", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=54.7657533,17.5710945&travelmode=driving", "hossoland": null, "rows": [{"time": "09:00\u201313:00", "a": "Wydmy SPN", "b": "Park Dinozaurow"}, {"time": "14:00\u201317:00", "a": "SUP Jez. Lebsko", "b": "Dom Do Gory Nogami + escape room"}]}, {"date": "2025-08-25", "title": "Poniedzialek \u2013 Leba \u2192 Kolobrzeg", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=54.181389,15.595833&travelmode=driving", "hossoland": null, "rows": [{"time": "08:30\u201312:00", "a": "Przejazd do Kolobrzegu, check-in Baltic", "b": "Przejazd do Kolobrzegu, check-in Baltic"}, {"time": "13:00\u201318:00", "a": "Plaza, SUP na Parsencie", "b": "Muzeum Orezna Polskiego, Ukryta Kraina, Oceanarium"}]}, {"date": "2025-08-26", "title": "Wtorek \u2013 Kolobrzeg", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=54.181389,15.595833&travelmode=driving", "hossoland": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=54.03,15.55&travelmode=driving", "rows": [{"time": "09:00\u201317:00", "a": "Plaza + SUP + Latarnia", "b": "Hossoland \u2013 caly dzien"}, {"time": "19:30", "a": "Zachod slonca", "b": "Spacer po Kolobrzegu"}]}, {"date": "2025-08-27", "title": "Sroda \u2013 Powrot do Zielonej Gory", "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Rzezniczaka+19b,+Zielona+Gora&destination=51.9356,15.5062&travelmode=driving", "hossoland": null, "rows": [{"time": "09:00", "a": "Wyjazd", "b": "Wyjazd"}, {"time": "13:00", "a": "Postoj Szczecin \u2013 Waly Chrobrego", "b": "Centrum Dialogu Przelomy"}, {"time": "18:00", "a": "Powrot", "b": "Powrot"}]}];
+const daysEl = document.getElementById('days');
+let showB = false;
+
+function render(){
+  daysEl.innerHTML = '';
+  PLAN.forEach(d => {
+    const card = document.createElement('section');
+    card.className = 'day';
+    const h = document.createElement('div');
+    h.className = 'title';
+    h.textContent = `${d.date} – ${d.title}`;
+    card.appendChild(h);
+
+    d.rows.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const t = document.createElement('div');
+      t.className = 'time';
+      t.textContent = r.time;
+      const c = document.createElement('div');
+      c.textContent = showB ? r.b : r.a;
+      row.appendChild(t); row.appendChild(c);
+      card.appendChild(row);
+    });
+
+    const nav = document.createElement('div');
+    nav.className = 'gmaps';
+    if(d.gmaps) {
+      const a = document.createElement('a');
+      a.className = 'btn';
+      a.href = d.gmaps;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Nawiguj do bazy dnia';
+      nav.appendChild(a);
+    }
+    if(d.hossoland) {
+      const b = document.createElement('a');
+      b.className = 'btn';
+      b.href = d.hossoland;
+      b.target = '_blank';
+      b.rel = 'noopener';
+      b.textContent = 'Nawiguj do Hossolandu';
+      nav.appendChild(b);
+    }
+    const top = document.createElement('div');
+    top.className = 'hint';
+    top.textContent = 'Wskazowka: stuknij i przytrzymaj link, aby otworzyc w aplikacji Mapy lub Google Maps.';
+    card.appendChild(nav);
+    card.appendChild(top);
+
+    daysEl.appendChild(card);
+  });
+}
+
+function setMode(b){
+  showB = b;
+  localStorage.setItem('planMode', showB ? 'B' : 'A');
+  document.getElementById('btnA').classList.toggle('active', !showB);
+  document.getElementById('btnB').classList.toggle('active', showB);
+  render();
+}
+
+document.getElementById('btnA').addEventListener('click', () => setMode(false));
+document.getElementById('btnB').addEventListener('click', () => setMode(true));
+
+// Restore preference
+const saved = localStorage.getItem('planMode');
+if(saved === 'B') setMode(true); else render();
+</script>
+<section class='card links'><div class='day-title'>Nawiguj dalej – kolejne odcinki trasy</div><ul class='gmaps-list'>
+<li class='gmaps-item'><strong>Zielona Góra (start)</strong><br><a class='btn' href='https://www.google.com/maps/dir/?api=1&origin=Zielona+Góra+(start)&destination=53.01025,18.6041&travelmode=driving' target='_blank' rel='noopener'>Nawiguj dalej</a></li>
+<li class='gmaps-item'><strong>Apartamenty Sowa, Toruń</strong><br><a class='btn' href='https://www.google.com/maps/dir/?api=1&origin=Apartamenty+Sowa,+Toruń&destination=53.7806,17.4844&travelmode=driving' target='_blank' rel='noopener'>Nawiguj dalej</a></li>
+<li class='gmaps-item'><strong>Camping Wodnik, Swornegacie</strong><br><a class='btn' href='https://www.google.com/maps/dir/?api=1&origin=Camping+Wodnik,+Swornegacie&destination=54.369802,18.729779&travelmode=driving' target='_blank' rel='noopener'>Nawiguj dalej</a></li>
+<li class='gmaps-item'><strong>Camping Stogi 218, Gdańsk</strong><br><a class='btn' href='https://www.google.com/maps/dir/?api=1&origin=Camping+Stogi+218,+Gdańsk&destination=54.7657533,17.5710945&travelmode=driving' target='_blank' rel='noopener'>Nawiguj dalej</a></li>
+<li class='gmaps-item'><strong>Camping Ambre, Łeba</strong><br><a class='btn' href='https://www.google.com/maps/dir/?api=1&origin=Camping+Ambre,+Łeba&destination=54.181389,15.595833&travelmode=driving' target='_blank' rel='noopener'>Nawiguj dalej</a></li>
+<li class='gmaps-item'><strong>Camping Baltic, Kołobrzeg</strong><br><a class='btn' href='https://www.google.com/maps/dir/?api=1&origin=Camping+Baltic,+Kołobrzeg&destination=54.03,15.55&travelmode=driving' target='_blank' rel='noopener'>Nawiguj dalej</a></li>
+<li class='gmaps-item'><strong>Kołobrzeg → Hossoland (w jedną stronę)</strong><br><a class='btn' href='https://www.google.com/maps/dir/?api=1&origin=Camping+Baltic,+Kołobrzeg&destination=54.03,15.55&travelmode=driving' target='_blank' rel='noopener'>Nawiguj do Hossolandu</a></li>
+<li class='gmaps-item'><strong>Kołobrzeg → Zielona Góra (powrót)</strong><br><a class='btn' href='https://www.google.com/maps/dir/?api=1&origin=Camping+Baltic,+Kołobrzeg&destination=51.9356,15.5062&travelmode=driving' target='_blank' rel='noopener'>Nawiguj do domu</a></li>
+</ul></section>
+<section class='card links'><div class='day-title'>Dodaj do kalendarza (ICS)</div><ul>
+<li><a href='2025-08-17_Rejs_Wisla_Torun.ics' download>2025-08-17_Rejs_Wisla_Torun.ics</a></li>
+<li><a href='2025-08-20_Splyw_Brda.ics' download>2025-08-20_Splyw_Brda.ics</a></li>
+<li><a href='2025-08-22_Rejs_Westerplatte.ics' download>2025-08-22_Rejs_Westerplatte.ics</a></li>
+<li><a href='2025-08-24_Wydmy_SPNSlowinski.ics' download>2025-08-24_Wydmy_SPNSlowinski.ics</a></li>
+<li><a href='2025-08-26_Hossoland.ics' download>2025-08-26_Hossoland.ics</a></li>
+</ul><div class='hint'>Pobierz plik i otwórz w Kalendarzu (iOS/Android), aby dodać przypomnienie.</div></section>
+</body>
+</html>
